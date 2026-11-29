@@ -28,4 +28,4 @@ patches:
 images:
   - name: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
     newName: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
-    newTag: 1.0.0-rc.3
+    newTag: 1.0.0-rc.9
