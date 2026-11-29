@@ -6,6 +6,7 @@ metadata:
     level: stage
   name: chat-app-frontend
 spec:
+  replicas: 4
   strategy:
     blueGreen:
       autoPromotionEnabled: true
