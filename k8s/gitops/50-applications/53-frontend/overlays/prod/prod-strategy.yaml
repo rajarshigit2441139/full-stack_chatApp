@@ -9,17 +9,20 @@ spec:
       canaryService: frontend-preview-svc
 
       trafficRouting:
-        nginx:
-          stableIngress: frontend-ingress
+        alb:
+          ingress: frontend-ingress
+          servicePort: 80
       steps:
         - setWeight: 20
         - pause:
-            duration: 30s
+            duration: 5s
         - setWeight: 40
         - pause:
-            duration: 30s
+            duration: 5s
         - setWeight: 60
-        - pause: {}
+        - pause:
+            duration: 5s
         - setWeight: 80
-        - pause: {}
+        - pause:
+            duration: 10s
         - setWeight: 100
