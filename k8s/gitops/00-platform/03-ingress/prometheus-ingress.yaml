@@ -27,7 +27,7 @@ metadata:
         {
           "field": "source-ip",
           "sourceIpConfig": {
-            "values": ["122.168.95.215/32"]
+            "values": ["103.242.199.87/32"]
           }
         }
       ]
