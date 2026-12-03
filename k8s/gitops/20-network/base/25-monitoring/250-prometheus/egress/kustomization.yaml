@@ -11,3 +11,6 @@ resources:
   - allow-prometheus-to-mongodb-exporter.yaml
   - allow-prometheus-to-node-exporter.yaml
   - allow-prometheus-to-operator.yaml
+  - allow-prometheus-to-grafana.yaml
+  - allow-prometheus-to-coredns-metrics-egress.yaml
+  - allow-prometheus-to-host.yaml
