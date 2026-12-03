@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-ingress-to-frontend
+  name: allow-alb-to-frontend
   namespace: front
 spec:
   endpointSelector:
@@ -9,9 +9,10 @@ spec:
       app: frontend
 
   ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: nginx-ingress
+    - fromGroups:
+        - aws:
+            securityGroupsIds:
+              - "sg-0c509bd431c5444e9"
       toPorts:
         - ports:
             - port: "80"
