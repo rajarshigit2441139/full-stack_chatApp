@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - allow-frontend-to-backend.yaml
+  - allow-prometheus-to-backend.yaml
