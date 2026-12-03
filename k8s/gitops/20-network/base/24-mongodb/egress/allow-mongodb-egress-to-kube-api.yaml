@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-mongodb-egress-to-kube-api
+  namespace: db
+spec:
+  endpointSelector:
+    matchLabels:
+      app: mongodb-svc
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
