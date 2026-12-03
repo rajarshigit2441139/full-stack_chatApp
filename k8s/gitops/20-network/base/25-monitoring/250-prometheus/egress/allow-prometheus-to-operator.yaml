@@ -10,8 +10,9 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels:
-            k8s:app.kubernetes.io/name: prometheus-operator
             k8s:io.kubernetes.pod.namespace: monitoring
+            k8s:app: kube-prometheus-stack-operator
+            k8s:release: monitoring
       toPorts:
         - ports:
             - port: "10250"
