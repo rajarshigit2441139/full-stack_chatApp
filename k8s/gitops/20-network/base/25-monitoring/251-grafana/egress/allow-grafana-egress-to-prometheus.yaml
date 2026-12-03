@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-grafana-to-prometheus
+  name: allow-grafana-egress-to-prometheus
   namespace: monitoring
 spec:
   endpointSelector:
