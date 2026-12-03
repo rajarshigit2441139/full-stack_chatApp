@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - allow-grafana-to-prometheus.yaml
+  - allow-alb-to-prometheus.yaml
