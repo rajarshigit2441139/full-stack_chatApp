@@ -1,20 +1,19 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
-
 metadata:
-  name: allow-mongodb-exporter-to-mongodb
+  name: allow-mongodb-exporter-to-mongodb-ingress
   namespace: db
 
 spec:
   endpointSelector:
     matchLabels:
-      app: mongodb-exporter
+      app: mongodb-svc
 
-  egress:
-    - toEndpoints:
+  ingress:
+    - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: db
-            app: mongodb-svc
+            app: mongodb-exporter
       toPorts:
         - ports:
             - port: "27017"

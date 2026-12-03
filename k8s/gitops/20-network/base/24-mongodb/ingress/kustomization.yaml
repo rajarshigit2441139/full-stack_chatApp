@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - allow-backend-to-mongodb.yaml
   - allow-mongodb-to-mongodb.yaml
+  - allow-mongodb-exporter-to-mongodb-ingress.yaml
