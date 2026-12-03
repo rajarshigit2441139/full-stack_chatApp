@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - allow-alb-to-grafana.yaml
+  - allow-prometheus-to-grafana-metrics.yaml
+  - allow-host-to-grafana.yaml
