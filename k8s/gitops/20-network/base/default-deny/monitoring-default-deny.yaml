@@ -1,9 +1,0 @@
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: monitoring-default-deny
-  namespace: monitoring
-spec:
-  endpointSelector: {}
-  ingress: []
-  egress: []
