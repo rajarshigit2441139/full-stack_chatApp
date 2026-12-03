@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources: 
   - allow-core-dns-upstream.yaml
+  - allow-prometheus-to-coredns-metrics.yaml
