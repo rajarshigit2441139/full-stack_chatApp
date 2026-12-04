@@ -1,0 +1,18 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-ksm-to-kube-api
+  namespace: monitoring
+
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: kube-state-metrics
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
