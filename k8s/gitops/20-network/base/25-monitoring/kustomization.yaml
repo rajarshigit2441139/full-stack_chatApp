@@ -6,3 +6,5 @@ resources:
   - 251-grafana
   - 252-alertmanager
   - 253-mongodb-exporter
+  - 254-kube-state-metrics
+  - 255-prometheus-operator
