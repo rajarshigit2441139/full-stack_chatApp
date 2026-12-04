@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-prometheus-to-alertmanager
+  name: allow-alertmanager-ingress-from-prometheus
   namespace: monitoring
 spec:
   endpointSelector:
