@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-notifications-to-redis
+  name: allow-notifications-to-repo
   namespace: argocd
 
 spec:
@@ -12,11 +12,8 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels:
-            app.kubernetes.io/name: argocd-redis
+            app.kubernetes.io/name: argocd-repo-server
       toPorts:
         - ports:
-            - port: "6379"
+            - port: "8081"
               protocol: TCP
-          rules:
-            dns:
-              - matchPattern: "*"
