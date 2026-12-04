@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
   - allow-mongodb-exporter-to-kube-dns.yaml
-  - allow-mongodb-exporter-to-mongodb.yaml
+  - allow-mongodb-exporter-to-mongodb-egress.yaml

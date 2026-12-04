@@ -1,8 +1,10 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
+
 metadata:
-  name: allow-mongodb-exporter-to-mongodb
+  name: allow-mongodb-exporter-to-mongodb-egress
   namespace: db
+
 spec:
   endpointSelector:
     matchLabels:
