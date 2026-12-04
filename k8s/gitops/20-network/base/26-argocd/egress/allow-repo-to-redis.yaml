@@ -1,19 +1,17 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-server-to-repo
+  name: allow-repo-to-redis
   namespace: argocd
-
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: argocd-server
-
+      app.kubernetes.io/name: argocd-repo-server
   egress:
     - toEndpoints:
         - matchLabels:
-            app.kubernetes.io/name: argocd-repo-server
+            app.kubernetes.io/name: argocd-redis
       toPorts:
         - ports:
-            - port: "8081"
+            - port: "6379"
               protocol: TCP
