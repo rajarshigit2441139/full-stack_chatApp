@@ -1,18 +1,19 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-server-to-dex
+  name: allow-server-to-dex-ingress
   namespace: argocd
 
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: argocd-server
+      app.kubernetes.io/name: argocd-dex-server
 
-  egress:
-    - toEndpoints:
+  ingress:
+    - fromEndpoints:
         - matchLabels:
-            app.kubernetes.io/name: argocd-dex-server
+            k8s:io.kubernetes.pod.namespace: argocd
+            app.kubernetes.io/name: argocd-server
       toPorts:
         - ports:
             - port: "5556"
