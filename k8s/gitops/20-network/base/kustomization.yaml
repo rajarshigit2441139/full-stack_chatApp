@@ -5,4 +5,6 @@ resources:
   - 24-mongodb
   - 25-monitoring
   - 26-argocd
-  - default-deny
+  - 27-argo-rollouts
+  - 28-mongodb-operator
+  
