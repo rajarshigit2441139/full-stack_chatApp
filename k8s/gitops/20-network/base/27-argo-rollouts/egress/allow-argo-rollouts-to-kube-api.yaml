@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-argo-rollouts-to-kube-api
+  namespace: argo-rollouts
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: argo-rollouts
+      k8s:app.kubernetes.io/component: rollouts-controller
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
