@@ -1,10 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 resources:
-  - allow-controller-to-repo.yaml
-  - allow-controller-to-redis.yaml
-  - allow-notifications-to-redis.yaml
+  - allow-server-to-redis-ingress.yaml
+  - allow-controller-to-redis-ingress.yaml
+  - allow-repo-to-redis-ingress.yaml
+  - allow-server-to-repo-ingress.yaml
+  - allow-controller-to-repo-ingress.yaml
+  - allow-notifications-to-repo-ingress.yaml
   - allow-server-to-dex.yaml
-  - allow-server-to-redis.yaml
-  - allow-server-to-repo.yaml
+  
