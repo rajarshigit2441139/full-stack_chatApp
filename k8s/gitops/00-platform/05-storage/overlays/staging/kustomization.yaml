@@ -1,0 +1,2 @@
+resources:
+  - ../../base/gp2-csi.yaml

@@ -1,0 +1,10 @@
+resources:
+  - ../../base/gp2-csi.yaml
+patches:
+  - target:
+      kind: StorageClass
+      name: gp2-csi-stage
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: gp2-csi-prod
