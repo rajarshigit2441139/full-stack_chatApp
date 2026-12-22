@@ -4,12 +4,14 @@ kind: Application
 metadata:
   name: cluster-setup
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
-  project: platform-staging
+  project: application-staging
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
     path: k8s/gitops/10-cluster-setup/overlays/staging
 
