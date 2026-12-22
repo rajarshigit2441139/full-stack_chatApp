@@ -1,10 +1,59 @@
 resources:
   - ../../base
 
-namespace: back
+transformers:
+  - namespace-transformer.yaml
 
 patches:
   - path: prod-backend-strategy.yaml
+  - path: prod-mongodb-url.yaml
+
+  # Production AWS secret configuration and labels
+  - target:
+      kind: SecretProviderClass
+      name: backend-secrets
+    patch: |-
+      - op: replace
+        path: /spec/parameters/objects
+        value: |
+          - objectName: "chatapp/prod/backend"
+            objectType: "secretsmanager"
+            jmesPath:
+              - path: '"jwt-secret"'
+                objectAlias: jwt-secret
+      - op: replace
+        path: /metadata/labels/stage
+        value: prod
+
+  # Production ServiceMonitor target namespace
+  - target:
+      kind: ServiceMonitor
+      name: backend
+    patch: |-
+      - op: replace
+        path: /spec/namespaceSelector/matchNames/0
+        value: back-prod
+
+  # Production Rollout labels
+  - target:
+      kind: Rollout
+      name: backend
+    patch: |-
+      - op: replace
+        path: /metadata/labels/stage
+        value: prod
+      - op: replace
+        path: /spec/template/metadata/labels/stage
+        value: prod
+
+  # Production Service labels
+  - target:
+      kind: Service
+      labelSelector: app=backend
+    patch: |-
+      - op: replace
+        path: /metadata/labels/stage
+        value: prod
 
 images:
   - name: ghcr.io/rajarshigit2441139/chatapp/backend-arm64
