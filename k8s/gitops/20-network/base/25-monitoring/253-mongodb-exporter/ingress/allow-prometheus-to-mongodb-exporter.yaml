@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-prometheus-to-mongodb-exporter
+  name: allow-prometheus-to-mongodb-exporter-ingress
   namespace: db
 spec:
   endpointSelector:
