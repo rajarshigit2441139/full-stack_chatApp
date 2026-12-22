@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-frontend-to-backend
+  name: allow-frontend-to-backend-ingress
   namespace: back
 
 spec:
