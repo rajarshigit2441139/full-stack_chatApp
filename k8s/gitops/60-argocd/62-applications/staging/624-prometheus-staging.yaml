@@ -1,17 +1,20 @@
+
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
 metadata:
   name: prometheus-staging
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
   project: application-staging
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
-    path:  k8s/gitops/30-monitoring/31-prometheus/overlays/staging
+    path: k8s/gitops/30-monitoring/overlays/staging/31-prometheus
 
   destination:
     server: https://kubernetes.default.svc
