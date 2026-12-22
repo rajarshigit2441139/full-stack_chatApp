@@ -5,10 +5,15 @@ metadata:
   namespace: argocd
 
 spec:
+  description: Staging application resources
+
   sourceRepos:
     - 'https://github.com/rajarshigit2441139/full-stack_chatApp'
 
   destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+
     - namespace: front
       server: https://kubernetes.default.svc
 
@@ -21,7 +26,18 @@ spec:
     - namespace: monitoring
       server: https://kubernetes.default.svc
 
-
   clusterResourceWhitelist:
-    - group: '*'
-      kind: '*'
+    - group: ""
+      kind: Namespace
+      name: front
+
+    - group: ""
+      kind: Namespace
+      name: back
+
+    - group: ""
+      kind: Namespace
+      name: db
+
+    - group: storage.k8s.io
+      kind: StorageClass
