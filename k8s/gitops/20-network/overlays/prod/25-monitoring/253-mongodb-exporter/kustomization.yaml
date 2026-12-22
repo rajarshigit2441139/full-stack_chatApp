@@ -1,0 +1,51 @@
+resources:
+  - ../../../../base/25-monitoring/253-mongodb-exporter
+
+patches:
+
+# Egress patch
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-mongodb-exporter-to-mongodb-egress
+      namespace: db
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-mongodb-exporter-to-mongodb-egress-prod
+      - op: replace
+        path: /metadata/namespace
+        value: db-prod
+      - op: replace
+        path: /spec/egress/0/toEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: db-prod
+
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-mongodb-exporter-to-kube-dns
+      namespace: db
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-mongodb-exporter-to-kube-dns-prod
+      - op: replace
+        path: /metadata/namespace
+        value: db-prod
+
+# Ingress patch
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-prometheus-to-mongodb-exporter-ingress
+      namespace: db
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-prometheus-to-mongodb-exporter-ingress-prod
+      - op: replace
+        path: /metadata/namespace
+        value: db-prod
