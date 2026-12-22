@@ -1,0 +1,26 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: prometheus-shared
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+
+spec:
+  project: application-shared
+
+  source:
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
+    targetRevision: k8s
+    path: k8s/gitops/30-monitoring/overlays/shared/31-prometheus
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
