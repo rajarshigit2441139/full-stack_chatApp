@@ -1,7 +1,9 @@
 resources:
   - ../../base
+  - backend-preview-service.yaml
 
-namespace: back
+transformers:
+  - namespace-transformer.yaml
 
 patches:
   - path: stage-backend-strategy.yaml
