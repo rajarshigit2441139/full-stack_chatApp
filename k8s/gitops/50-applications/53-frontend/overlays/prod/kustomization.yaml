@@ -1,18 +1,52 @@
 resources:
   - ../../base
 
-namespace: front
+transformers:
+  - namespace-transformer.yaml
 
 patches: 
   - path: prod-strategy.yaml
+  
+    # Patch to update the level, replicas and backend service URL for the frontend rollout
   - target:
-         kind: Rollout
-         name: chat-app-frontend
+      kind: Rollout
+      name: chat-app-frontend
     patch: |-
+      - op: replace
+        path: /metadata/labels/level
+        value: prod
+
+      - op: replace
+        path: /spec/template/metadata/labels/level
+        value: prod
+
       - op: replace
         path: /spec/replicas
         value: 5
 
+      - op: replace
+        path: /spec/template/spec/containers/0/env/1/value
+        value: "http://backend-svc.back-prod.svc.cluster.local:5001"
+
+  # Patch service to update the level for the frontend service
+  - target:
+      kind: Service
+      name: frontend-svc
+    patch: |-
+      - op: replace
+        path: /metadata/labels/level
+        value: prod
+      
+  - target:
+      kind: Service
+      name: frontend-preview-svc
+    patch: |-
+      - op: replace
+        path: /metadata/labels/level
+        value: prod
+      
+
+  # Patch to update the Ingress host and backend service port for the frontend ingress
   - target:
       group: networking.k8s.io
       version: v1
@@ -21,9 +55,24 @@ patches:
     patch: |-
       - op: remove
         path: /spec/rules/0/http/paths/0/backend/service/port/number
+
       - op: add
         path: /spec/rules/0/http/paths/0/backend/service/port/name
         value: use-annotation
+
+      - op: replace
+        path: /spec/rules/0/host
+        value: chatone.theoperation.uk
+  # patch ServiceMonitor to update the namespace and selector for the frontend ServiceMonitor
+  - target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: ServiceMonitor
+      name: frontend
+    patch: |-
+      - op: replace
+        path: /spec/namespaceSelector/matchNames/0
+        value: front-prod
 
 images:
   - name: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
