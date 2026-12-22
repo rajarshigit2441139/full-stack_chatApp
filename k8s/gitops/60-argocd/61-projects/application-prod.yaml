@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: application-prod
+  namespace: argocd
+
+spec:
+  description: Production application resources
+
+  sourceRepos:
+    - 'https://github.com/rajarshigit2441139/full-stack_chatApp'
+
+  destinations:
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+
+    - namespace: front-prod
+      server: https://kubernetes.default.svc
+
+    - namespace: back-prod
+      server: https://kubernetes.default.svc
+
+    - namespace: db-prod
+      server: https://kubernetes.default.svc
+
+    - namespace: monitoring
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+      name: front-prod
+
+    - group: ""
+      kind: Namespace
+      name: back-prod
+
+    - group: ""
+      kind: Namespace
+      name: db-prod
+
+    - group: storage.k8s.io
+      kind: StorageClass
