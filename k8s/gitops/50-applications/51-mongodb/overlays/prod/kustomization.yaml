@@ -1,13 +1,53 @@
+
 resources:
   - ../../base
 
-namespace: db
+namespace: db-prod
 
-patches: 
+patches:
   - target:
-         kind: MongoDBCommunity
-         name: mongodb
+      kind: MongoDBCommunity
+      name: mongodb
     patch: |-
       - op: replace
         path: /spec/members
         value: 2
+
+      - op: replace
+        path: /spec/statefulSet/spec/volumeClaimTemplates/0/spec/storageClassName
+        value: gp2-csi-prod
+      
+      - op: replace
+        path: /spec/statefulSet/spec/volumeClaimTemplates/1/spec/storageClassName
+        value: gp2-csi-prod
+
+  - target:
+      kind: SecretProviderClass
+      name: mongodb-secret
+    patch: |-
+      - op: replace
+        path: /spec/parameters/objects
+        value: |
+          - objectName: "chatapp/prod/db"
+            objectType: "secretsmanager"
+            jmesPath:
+              - path: username
+                objectAlias: username
+              - path: password
+                objectAlias: password
+
+  - target:
+      kind: RoleBinding
+      name: mongodb-database-rolebinding
+    patch: |-
+      - op: replace
+        path: /subjects/0/namespace
+        value: db-prod
+
+  - target:
+      kind: ServiceMonitor
+      name: mongodb
+    patch: |-
+      - op: replace
+        path: /spec/namespaceSelector/matchNames/0
+        value: db-prod
