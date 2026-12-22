@@ -4,4 +4,4 @@ kind: Kustomization
 resources:
   - 01-applicationset
   - 03-ingress
-  - 05-storage
+  
