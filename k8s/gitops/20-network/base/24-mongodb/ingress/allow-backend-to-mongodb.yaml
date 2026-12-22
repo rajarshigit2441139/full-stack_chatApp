@@ -1,7 +1,7 @@
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-backend-to-mongodb
+  name: allow-backend-to-mongodb-ingress
   namespace: db
 
 spec:
