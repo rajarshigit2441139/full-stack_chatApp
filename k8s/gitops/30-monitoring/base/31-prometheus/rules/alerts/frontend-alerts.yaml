@@ -6,6 +6,7 @@ metadata:
   namespace: monitoring
   labels:
     release: monitoring
+    environment: stage
 
 spec:
   groups:
@@ -13,24 +14,26 @@ spec:
       rules:
 
         - alert: ChatAppFrontendDown
-          expr: chatapp:frontend_up == 0
+          expr: chatapp:frontend_up{environment="stage"} == 0
           for: 2m
           labels:
             severity: critical
             component: frontend
+            environment: stage
           annotations:
             summary: "Chat App frontend is down"
             description: "Prometheus has been unable to scrape the active frontend service for at least 2 minutes."
 
         - alert: ChatAppFrontendConnectionHandlingDegraded
           expr: |
-            chatapp:frontend_nginx_connection_handling_percent < 95
+            chatapp:frontend_nginx_connection_handling_percent{environment="stage"} < 95
             and
-            chatapp:frontend_nginx_connections_accepted_per_second > 0
+            chatapp:frontend_nginx_connections_accepted_per_second{environment="stage"} > 0
           for: 10m
           labels:
             severity: warning
             component: frontend
+            environment: stage
           annotations:
             summary: "NGINX connection handling is degraded"
             description: "Frontend NGINX is handling {{ $value | printf \"%.2f\" }}% of accepted connections."

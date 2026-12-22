@@ -6,6 +6,7 @@ metadata:
   namespace: monitoring
   labels:
     release: monitoring
+    environment: stage
 
 spec:
   groups:
@@ -19,6 +20,8 @@ spec:
         
 
         - record: chatapp:mongodb_up
+          labels:
+            environment: stage
           expr: |
             max(
               mongodb_up{
@@ -32,6 +35,8 @@ spec:
         
 
         - record: chatapp:mongodb_connections_current
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_connections_current{
@@ -40,6 +45,8 @@ spec:
             )
 
         - record: chatapp:mongodb_connections_available
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_connections_available{
@@ -48,6 +55,8 @@ spec:
             )
 
         - record: chatapp:mongodb_connections_active
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_connections_active{
@@ -61,6 +70,8 @@ spec:
         
 
         - record: chatapp:mongodb_insert_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -71,6 +82,8 @@ spec:
             )
 
         - record: chatapp:mongodb_query_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -81,6 +94,8 @@ spec:
             )
 
         - record: chatapp:mongodb_update_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -91,6 +106,8 @@ spec:
             )
 
         - record: chatapp:mongodb_delete_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -101,6 +118,8 @@ spec:
             )
 
         - record: chatapp:mongodb_command_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -111,6 +130,8 @@ spec:
             )
 
         - record: chatapp:mongodb_operations_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -158,6 +179,8 @@ spec:
         
 
         - record: chatapp:mongodb_resident_memory_bytes
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_mem_resident{
@@ -166,6 +189,8 @@ spec:
             ) * 1024 * 1024
 
         - record: chatapp:mongodb_virtual_memory_bytes
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_mem_virtual{
@@ -179,6 +204,8 @@ spec:
         
 
         - record: chatapp:mongodb_wiredtiger_cache_bytes
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_wt_cache_bytes_currently_in_the_cache{
@@ -187,6 +214,8 @@ spec:
             )
 
         - record: chatapp:mongodb_wiredtiger_cache_dirty_bytes
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_wt_cache_tracked_dirty_bytes_in_the_cache{
@@ -195,6 +224,8 @@ spec:
             )
 
         - record: chatapp:mongodb_wiredtiger_cache_max_bytes
+          labels:
+            environment: stage
           expr: |
             sum(
               mongodb_ss_wt_cache_maximum_bytes_configured{
@@ -203,6 +234,8 @@ spec:
             )
 
         - record: chatapp:mongodb_wiredtiger_cache_usage_percent
+          labels:
+            environment: stage
           expr: |
             100 *
             (
@@ -223,6 +256,8 @@ spec:
             )
 
         - record: chatapp:mongodb_wiredtiger_cache_dirty_percent
+          labels:
+            environment: stage
           expr: |
             100 *
             (
@@ -248,6 +283,8 @@ spec:
         
 
         - record: chatapp:mongodb_network_receive_bytes_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -258,6 +295,8 @@ spec:
             )
 
         - record: chatapp:mongodb_network_transmit_bytes_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -273,6 +312,8 @@ spec:
         
 
         - record: chatapp:mongodb_voting_members
+          labels:
+            environment: stage
           expr: |
             max(
               mongodb_votingMembersCount{
@@ -281,6 +322,8 @@ spec:
             )
 
         - record: chatapp:mongodb_writable_voting_members
+          labels:
+            environment: stage
           expr: |
             max(
               mongodb_writableVotingMembersCount{
@@ -289,6 +332,8 @@ spec:
             )
 
         - record: chatapp:mongodb_write_majority_count
+          labels:
+            environment: stage
           expr: |
             max(
               mongodb_writeMajorityCount{

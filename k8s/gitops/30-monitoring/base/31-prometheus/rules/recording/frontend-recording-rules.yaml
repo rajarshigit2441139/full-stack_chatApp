@@ -6,6 +6,7 @@ metadata:
   namespace: monitoring
   labels:
     release: monitoring
+    environment: stage
 
 spec:
   groups:
@@ -19,6 +20,8 @@ spec:
         
 
         - record: chatapp:frontend_up
+          labels:
+            environment: stage
           expr: |
             max(
               up{
@@ -33,6 +36,8 @@ spec:
         
 
         - record: chatapp:frontend_nginx_connections_active
+          labels:
+              environment: stage
           expr: |
             sum(
               nginx_connections_active{
@@ -41,6 +46,8 @@ spec:
             )
 
         - record: chatapp:frontend_nginx_connections_reading
+          labels:
+            environment: stage
           expr: |
             sum(
               nginx_connections_reading{
@@ -49,6 +56,8 @@ spec:
             )
 
         - record: chatapp:frontend_nginx_connections_writing
+          labels:
+            environment: stage
           expr: |
             sum(
               nginx_connections_writing{
@@ -57,6 +66,8 @@ spec:
             )
 
         - record: chatapp:frontend_nginx_connections_waiting
+          labels:
+            environment: stage
           expr: |
             sum(
               nginx_connections_waiting{
@@ -70,6 +81,8 @@ spec:
         
 
         - record: chatapp:frontend_nginx_connections_accepted_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -80,6 +93,8 @@ spec:
             )
 
         - record: chatapp:frontend_nginx_connections_handled_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -90,6 +105,8 @@ spec:
             )
 
         - record: chatapp:frontend_nginx_requests_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -105,6 +122,8 @@ spec:
         
 
         - record: chatapp:frontend_nginx_connection_handling_percent
+          labels:
+            environment: stage
           expr: |
             100 *
             (

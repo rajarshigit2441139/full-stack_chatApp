@@ -6,6 +6,7 @@ metadata:
   namespace: monitoring
   labels:
     release: monitoring
+    environment: stage
 
 spec:
   groups:
@@ -19,6 +20,8 @@ spec:
         
 
         - record: chatapp:backend_up
+          labels:
+            environment: stage
           expr: |
             max(
               up{
@@ -33,6 +36,8 @@ spec:
         
 
         - record: chatapp:backend_http_requests_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -43,6 +48,8 @@ spec:
             )
 
         - record: chatapp:backend_http_requests_per_second_by_method
+          labels:
+            environment: stage
           expr: |
             sum by (method) (
               rate(
@@ -53,6 +60,8 @@ spec:
             )
 
         - record: chatapp:backend_http_requests_per_second_by_status
+          labels:
+            environment: stage
           expr: |
             sum by (status_code) (
               rate(
@@ -68,6 +77,8 @@ spec:
         
 
         - record: chatapp:backend_http_4xx_requests_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -79,6 +90,8 @@ spec:
             )
 
         - record: chatapp:backend_http_5xx_requests_per_second
+          labels:
+            environment: stage
           expr: |
             sum(
               rate(
@@ -90,6 +103,8 @@ spec:
             )
 
         - record: chatapp:backend_http_5xx_error_percent
+          labels:
+            environment: stage
           expr: |
             100 *
             (
@@ -120,6 +135,8 @@ spec:
         
 
         - record: chatapp:backend_http_latency_p50_seconds
+          labels:
+            environment: stage
           expr: |
             histogram_quantile(
               0.50,
@@ -133,6 +150,8 @@ spec:
             )
 
         - record: chatapp:backend_http_latency_p95_seconds
+          labels:
+            environment: stage
           expr: |
             histogram_quantile(
               0.95,
@@ -146,6 +165,8 @@ spec:
             )
 
         - record: chatapp:backend_http_latency_p99_seconds
+          labels:
+            environment: stage
           expr: |
             histogram_quantile(
               0.99,
@@ -164,6 +185,8 @@ spec:
         
 
         - record: chatapp:backend_websocket_active_connections
+          labels:
+            environment: stage
           expr: |
             sum(
               websocket_active_connections{
