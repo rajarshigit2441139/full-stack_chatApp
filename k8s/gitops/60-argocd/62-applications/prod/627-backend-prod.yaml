@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: backend-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+
+spec:
+  project: application-prod
+
+  source:
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
+    targetRevision: k8s
+    path: k8s/gitops/50-applications/52-backend/overlays/prod
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: back-prod
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

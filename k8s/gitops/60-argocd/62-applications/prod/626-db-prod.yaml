@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: mongodb-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+
+spec:
+  project: application-prod
+
+  ignoreDifferences:
+    # Ignore Kubernetes-injected default tolerations
+    - group: ""
+      kind: Pod
+      name: mongodb-secret-sync
+      namespace: db-prod
+      jqPathExpressions:
+        - '.spec.tolerations[] | select(.key == "node.kubernetes.io/not-ready" or .key == "node.kubernetes.io/unreachable")'
+
+        # Ignore the EKS Pod Identity token volume
+        - '.spec.volumes[] | select(.name == "eks-pod-identity-token")'
+
+  source:
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
+    targetRevision: k8s
+    path: k8s/gitops/50-applications/51-mongodb/overlays/prod
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: db-prod
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
