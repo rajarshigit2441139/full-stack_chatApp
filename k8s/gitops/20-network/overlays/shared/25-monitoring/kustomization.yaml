@@ -1,0 +1,5 @@
+resources:
+  - 250-prometheus
+  - 251-grafana
+  - 252-alertmanager
+  - 255-prometheus-operator

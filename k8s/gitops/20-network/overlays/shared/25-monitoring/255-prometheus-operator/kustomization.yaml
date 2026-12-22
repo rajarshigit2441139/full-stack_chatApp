@@ -1,0 +1,2 @@
+resources:
+  - ../../../../base/25-monitoring/255-prometheus-operator
