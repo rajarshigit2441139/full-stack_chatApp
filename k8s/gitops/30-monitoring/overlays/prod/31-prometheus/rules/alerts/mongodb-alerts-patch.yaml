@@ -1,0 +1,34 @@
+- op: replace
+  path: /metadata/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: 'chatapp:mongodb_up{environment="prod"} == 0'
+- op: replace
+  path: /spec/groups/0/rules/0/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: 'chatapp:mongodb_wiredtiger_cache_usage_percent{environment="prod"} > 80'
+- op: replace
+  path: /spec/groups/0/rules/1/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/2/expr
+  value: 'chatapp:mongodb_wiredtiger_cache_usage_percent{environment="prod"} > 95'
+- op: replace
+  path: /spec/groups/0/rules/2/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/3/expr
+  value: |
+    chatapp:mongodb_writable_voting_members{environment="prod"}
+    <
+    chatapp:mongodb_write_majority_count{environment="prod"}
+- op: replace
+  path: /spec/groups/0/rules/3/labels/environment
+  value: prod
