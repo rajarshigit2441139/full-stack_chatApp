@@ -1,8 +1,8 @@
 resources:
   - ../../base
 
-namespace: front
-
+transformers:
+  - namespace-transformer.yaml
 images:
   - name: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
     newName: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
