@@ -1,0 +1,3 @@
+resources:
+  - 250-prometheus
+  - 253-mongodb-exporter
