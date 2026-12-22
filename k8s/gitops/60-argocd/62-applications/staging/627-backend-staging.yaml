@@ -1,15 +1,18 @@
+
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
 metadata:
   name: backend-staging
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
   project: application-staging
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
     path: k8s/gitops/50-applications/52-backend/overlays/staging
 

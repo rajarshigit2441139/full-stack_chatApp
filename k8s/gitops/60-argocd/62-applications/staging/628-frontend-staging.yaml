@@ -4,12 +4,14 @@ kind: Application
 metadata:
   name: frontend-staging
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
   project: application-staging
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
     path: k8s/gitops/50-applications/53-frontend/overlays/staging
 

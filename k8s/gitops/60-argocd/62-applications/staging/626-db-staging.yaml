@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: mongodb-staging
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
   project: application-staging
@@ -21,7 +23,7 @@ spec:
         - '.spec.volumes[] | select(.name == "eks-pod-identity-token")'
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
     path: k8s/gitops/50-applications/51-mongodb/overlays/staging
 
