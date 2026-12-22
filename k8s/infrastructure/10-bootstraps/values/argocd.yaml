@@ -1,4 +1,11 @@
+configs:
+  params:
+    applicationsetcontroller.enable.progressive.syncs: "true"
+    cm:
+      kustomize.buildOptions: --load-restrictor LoadRestrictionsNone
 global:
+  networkPolicy:
+    create: false
   nodeSelector:
     app: platform
 
