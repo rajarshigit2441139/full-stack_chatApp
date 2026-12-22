@@ -1,15 +1,18 @@
+
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
 metadata:
-  name: network-setup
+  name: network-setup-staging
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 
 spec:
-  project: platform-staging
+  project: network-staging
 
   source:
-    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp.git
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
     targetRevision: k8s
     path: k8s/gitops/20-network/overlays/staging
 
