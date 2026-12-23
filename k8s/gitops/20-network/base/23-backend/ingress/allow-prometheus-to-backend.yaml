@@ -11,7 +11,7 @@ spec:
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
-            prometheus: monitoring-kube-prometheus-prometheus
+            k8s:prometheus: monitoring-kube-prometheus-prometheus
       toPorts:
         - ports:
             - port: "5001"
