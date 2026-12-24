@@ -1,6 +1,6 @@
 clusterName: chatappcluster
 region: ap-south-1
-vpcId: vpc-0245e501b6d25c1c2
+vpcId: vpc-063298afe3faf049c
 serviceAccount:
   create: true
   name: aws-load-balancer-controller
