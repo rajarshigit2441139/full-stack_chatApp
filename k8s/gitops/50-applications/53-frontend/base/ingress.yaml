@@ -24,7 +24,7 @@ spec:
   ingressClassName: alb
 
   rules:
-    - host: staging.chatone.theoperation.uk
+    - host: staging-chatone.theoperation.uk
       http:
         paths:
           - path: /
