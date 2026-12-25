@@ -4,7 +4,7 @@ metadata:
   name: mongodb
   namespace: db
 spec:
-  members: 1
+  members: 2
   type: ReplicaSet
   version: "7.0.5"
   security:
