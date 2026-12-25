@@ -12,7 +12,7 @@ spec:
     - fromGroups:
         - aws:
             securityGroupsIds:
-              - "sg-0e6c199271494ae16"
+              - "sg-0ce9efaa870a03419"
       toPorts:
         - ports:
             - port: "3000"

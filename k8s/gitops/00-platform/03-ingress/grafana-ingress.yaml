@@ -12,7 +12,7 @@ metadata:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
 
-    alb.ingress.kubernetes.io/security-groups: "sg-0e6c199271494ae16"
+    alb.ingress.kubernetes.io/security-groups: "sg-0ce9efaa870a03419"
     alb.ingress.kubernetes.io/manage-backend-security-group-rules: "true"
 
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
