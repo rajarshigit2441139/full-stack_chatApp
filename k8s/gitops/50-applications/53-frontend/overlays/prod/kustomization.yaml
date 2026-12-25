@@ -73,6 +73,9 @@ patches:
       - op: replace
         path: /spec/namespaceSelector/matchNames/0
         value: front-prod
+      - op: replace
+        path: /metadata/name
+        value: frontend-prod
 
 images:
   - name: ghcr.io/rajarshigit2441139/chatapp/frontend-arm64
