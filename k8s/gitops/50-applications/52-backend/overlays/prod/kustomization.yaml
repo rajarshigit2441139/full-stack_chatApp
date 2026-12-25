@@ -31,6 +31,10 @@ patches:
       name: backend
     patch: |-
       - op: replace
+        path: /metadata/name
+        value: backend-prod
+        
+      - op: replace
         path: /spec/namespaceSelector/matchNames/0
         value: back-prod
 
