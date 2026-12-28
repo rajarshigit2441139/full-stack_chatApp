@@ -1,3 +1,10 @@
+# [1.0.0-rc.10](https://github.com/rajarshigit2441139/full-stack_chatApp/compare/frontend-v1.0.0-rc.9...frontend-v1.0.0-rc.10) (2026-12-28)
+
+
+### Bug Fixes
+
+* **application name:** From FreeChat! to FreeChat ([b6564c8](https://github.com/rajarshigit2441139/full-stack_chatApp/commit/b6564c8429ceb48602630a1cf02a5b3808ad4b43))
+
 # [1.0.0-rc.9](https://github.com/rajarshigit2441139/full-stack_chatApp/compare/frontend-v1.0.0-rc.8...frontend-v1.0.0-rc.9) (2026-07-07)
 
 
