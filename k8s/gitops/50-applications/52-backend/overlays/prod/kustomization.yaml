@@ -6,7 +6,7 @@ transformers:
 
 patches:
   - path: prod-backend-strategy.yaml
-  - path: prod-mongodb-url.yaml
+  # - path: prod-mongodb-url.yaml
 
   # Production AWS secret configuration and labels
   - target:
@@ -49,6 +49,9 @@ patches:
       - op: replace
         path: /spec/template/metadata/labels/stage
         value: prod
+      - op: replace
+        path: /spec/template/spec/containers/0/env/0/value
+        value: mongodb://root:admin@mongodb-svc.db-prod.svc.cluster.local:27017/chatApp?replicaSet=mongodb&authSource=admin
 
   # Production Service labels
   - target:
