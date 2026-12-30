@@ -17,6 +17,19 @@ patches:
       - op: replace
         path: /metadata/namespace
         value: db-prod
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-mongodb-to-mongodb-egress
+      namespace: db
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-mongodb-to-mongodb-egress-prod
+      - op: replace
+        path: /metadata/namespace
+        value: db-prod
 
   - target:
       group: cilium.io
