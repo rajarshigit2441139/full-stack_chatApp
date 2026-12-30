@@ -4,5 +4,6 @@ kind: Kustomization
 resources:
   - allow-mongodb-egress-to-kube-api.yaml
   - allow-mongodb-to-kube-dns.yaml
+  - mongodb-to-mongodb-egress.yaml
   
   
