@@ -35,13 +35,3 @@ argocd:
     - kind: deployment
       name: argocd-repo-server
       namespace: argocd
-
-prometheus:
-  name: prometheus-community
-  url: https://prometheus-community.github.io/helm-charts
-  namespace: monitoring
-  release: monitoring
-  chart: prometheus-community/kube-prometheus-stack
-  version: 87.12.2
-  createNamespace: true
-  valuesFile: yaml_config/patch-observability.yaml
