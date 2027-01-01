@@ -1,38 +1,45 @@
+cluster:
+  name: <ClusterName>
+  id: 0
 
 ipam:
   mode: eni
-enableEndpointRoutes: true
-kubeProxyReplacement: true
+  nodeSpec:
+    ipamPreAllocate: 2
+
 eni:
   enabled: true
+  iamRole: <CiliumBootStrapRoleARN>
+  awsReleaseExcessIPs: false
+  nodeSpec:
+    subnetTags:
+      - "cilium-eni=true"
+      
 
-
-# Cilium DaemonSet
-tolerations:
-  - operator: Exists
+kubeProxyReplacement: true
+k8sServiceHost: "<ClusterEndpoint>"
+k8sServicePort: 443
 
 operator:
-  replicas: 1
-  nodeSelector:
-    app: platform
+  replicas: 2
   tolerations:
-    - key: app
-      operator: Equal
-      value: platform
-      effect: NoSchedule
+    - operator: Exists
 
 hubble:
   enabled: true
   relay:
     enabled: true
     nodeSelector:
-      app: monitoring
+      app: platform
     tolerations:
       - operator: Exists
 
   ui:
     enabled: true
     nodeSelector:
-      app: monitoring
+      app: platform
     tolerations:
       - operator: Exists
+
+tolerations:
+  - operator: Exists
