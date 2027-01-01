@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: network-shared
+  namespace: argocd
+
+spec:
+  description: Shared network policies
+
+  sourceRepos:
+    - 'https://github.com/rajarshigit2441139/full-stack_chatApp'
+
+  destinations:
+    - namespace: '*'
+      server: https://kubernetes.default.svc
+
+  namespaceResourceWhitelist:
+    - group: cilium.io
+      kind: CiliumNetworkPolicy
+
+  clusterResourceWhitelist:
+    - group: cilium.io
+      kind: CiliumClusterwideNetworkPolicy
+      name: allow-coredns-upstream

@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-prometheus-to-frontend
+  namespace: front
+spec:
+  endpointSelector:
+    matchLabels:
+      app: frontend
+
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: monitoring
+            k8s:prometheus: monitoring-kube-prometheus-prometheus
+      toPorts:
+        - ports:
+            - port: "9113"
+              protocol: TCP

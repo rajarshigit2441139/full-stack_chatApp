@@ -1,0 +1,13 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: backend
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend
+          env:
+            - name: MONGODB_URI
+              value: "mongodb://root:admin@mongodb-svc.db-prod.svc.cluster.local:27017/chatApp?replicaSet=mongodb&authSource=admin"

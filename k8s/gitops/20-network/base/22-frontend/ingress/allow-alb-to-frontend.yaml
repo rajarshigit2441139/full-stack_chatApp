@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-alb-to-frontend
+  namespace: front
+spec:
+  endpointSelector:
+    matchLabels:
+      app: frontend
+
+  ingress:
+    - fromGroups:
+        - aws:
+            securityGroupsIds:
+              - "sg-0219535a81ea8fc36"
+      toPorts:
+        - ports:
+            - port: "80"
+              protocol: TCP

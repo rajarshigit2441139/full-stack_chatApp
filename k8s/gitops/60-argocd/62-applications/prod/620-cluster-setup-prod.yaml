@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: cluster-setup-prod
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+
+spec:
+  project: application-prod
+
+  source:
+    repoURL: https://github.com/rajarshigit2441139/full-stack_chatApp
+    targetRevision: k8s
+    path: k8s/gitops/10-cluster-setup/overlays/prod
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,39 @@
+resources:
+  - ../../../../../base/31-prometheus/rules/alerts/workload-alerts.yaml
+  - ../../../../../base/31-prometheus/rules/alerts/backend-alerts.yaml
+  - ../../../../../base/31-prometheus/rules/alerts/frontend-alerts.yaml
+  - ../../../../../base/31-prometheus/rules/alerts/mongodb-alerts.yaml
+patches:
+  - path: workload-alerts-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-workload-alerts
+      namespace: monitoring
+
+  - path: mongodb-alerts-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-mongodb-alerts
+      namespace: monitoring
+
+
+  - path: backend-alerts-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-backend-alerts
+      namespace: monitoring
+
+  - path: frontend-alerts-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-frontend-alerts
+      namespace: monitoring
+

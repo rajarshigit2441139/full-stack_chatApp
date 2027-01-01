@@ -1,0 +1,152 @@
+- op: replace
+  path: /metadata/labels/environment
+  value: prod
+
+# 0. Frontend availability
+- op: replace
+  path: /spec/groups/0/rules/0/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: |
+    max(
+      up{
+        namespace="front-prod",
+        service="frontend-svc"
+      }
+    )
+
+# 1. Active NGINX connections
+- op: replace
+  path: /spec/groups/0/rules/1/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: |
+    sum(
+      nginx_connections_active{
+        namespace="front-prod"
+      }
+    )
+
+# 2. Reading NGINX connections
+- op: replace
+  path: /spec/groups/0/rules/2/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/2/expr
+  value: |
+    sum(
+      nginx_connections_reading{
+        namespace="front-prod"
+      }
+    )
+
+# 3. Writing NGINX connections
+- op: replace
+  path: /spec/groups/0/rules/3/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/3/expr
+  value: |
+    sum(
+      nginx_connections_writing{
+        namespace="front-prod"
+      }
+    )
+
+# 4. Waiting NGINX connections
+- op: replace
+  path: /spec/groups/0/rules/4/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/4/expr
+  value: |
+    sum(
+      nginx_connections_waiting{
+        namespace="front-prod"
+      }
+    )
+
+# 5. Accepted connections per second
+- op: replace
+  path: /spec/groups/0/rules/5/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/5/expr
+  value: |
+    sum(
+      rate(
+        nginx_connections_accepted{
+          namespace="front-prod"
+        }[5m]
+      )
+    )
+
+# 6. Handled connections per second
+- op: replace
+  path: /spec/groups/0/rules/6/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/6/expr
+  value: |
+    sum(
+      rate(
+        nginx_connections_handled{
+          namespace="front-prod"
+        }[5m]
+      )
+    )
+
+# 7. HTTP requests per second
+- op: replace
+  path: /spec/groups/0/rules/7/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/7/expr
+  value: |
+    sum(
+      rate(
+        nginx_http_requests_total{
+          namespace="front-prod"
+        }[5m]
+      )
+    )
+
+# 8. NGINX connection handling percentage
+- op: replace
+  path: /spec/groups/0/rules/8/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/8/expr
+  value: |
+    100 *
+    (
+      sum(
+        rate(
+          nginx_connections_handled{
+            namespace="front-prod"
+          }[5m]
+        )
+      )
+      /
+      clamp_min(
+        sum(
+          rate(
+            nginx_connections_accepted{
+              namespace="front-prod"
+            }[5m]
+          )
+        ),
+        0.000001
+      )
+    )

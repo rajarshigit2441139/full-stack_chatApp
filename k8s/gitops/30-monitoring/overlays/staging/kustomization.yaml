@@ -1,0 +1,3 @@
+resources:
+  - 31-prometheus
+  - 32-grafana

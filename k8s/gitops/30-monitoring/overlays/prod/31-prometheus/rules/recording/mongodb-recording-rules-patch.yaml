@@ -1,0 +1,385 @@
+
+# PrometheusRule metadata
+- op: replace
+  path: /metadata/labels/environment
+  value: prod
+
+# 0. MongoDB availability
+- op: replace
+  path: /spec/groups/0/rules/0/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: |
+    max(
+      mongodb_up{
+        namespace="db-prod"
+      }
+    )
+
+# 1. Current connections
+- op: replace
+  path: /spec/groups/0/rules/1/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: |
+    sum(
+      mongodb_ss_connections_current{
+        namespace="db-prod"
+      }
+    )
+
+# 2. Available connections
+- op: replace
+  path: /spec/groups/0/rules/2/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/2/expr
+  value: |
+    sum(
+      mongodb_ss_connections_available{
+        namespace="db-prod"
+      }
+    )
+
+# 3. Active connections
+- op: replace
+  path: /spec/groups/0/rules/3/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/3/expr
+  value: |
+    sum(
+      mongodb_ss_connections_active{
+        namespace="db-prod"
+      }
+    )
+
+# 4. Insert operations per second
+- op: replace
+  path: /spec/groups/0/rules/4/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/4/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_insert{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 5. Query operations per second
+- op: replace
+  path: /spec/groups/0/rules/5/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/5/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_query{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 6. Update operations per second
+- op: replace
+  path: /spec/groups/0/rules/6/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/6/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_update{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 7. Delete operations per second
+- op: replace
+  path: /spec/groups/0/rules/7/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/7/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_delete{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 8. Command operations per second
+- op: replace
+  path: /spec/groups/0/rules/8/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/8/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_command{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 9. Total operations per second
+- op: replace
+  path: /spec/groups/0/rules/9/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/9/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_opcounters_insert{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+    +
+    sum(
+      rate(
+        mongodb_ss_opcounters_query{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+    +
+    sum(
+      rate(
+        mongodb_ss_opcounters_update{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+    +
+    sum(
+      rate(
+        mongodb_ss_opcounters_delete{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+    +
+    sum(
+      rate(
+        mongodb_ss_opcounters_command{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 10. Resident memory
+- op: replace
+  path: /spec/groups/0/rules/10/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/10/expr
+  value: |
+    sum(
+      mongodb_ss_mem_resident{
+        namespace="db-prod"
+      }
+    ) * 1024 * 1024
+
+# 11. Virtual memory
+- op: replace
+  path: /spec/groups/0/rules/11/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/11/expr
+  value: |
+    sum(
+      mongodb_ss_mem_virtual{
+        namespace="db-prod"
+      }
+    ) * 1024 * 1024
+
+# 12. WiredTiger cache bytes
+- op: replace
+  path: /spec/groups/0/rules/12/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/12/expr
+  value: |
+    sum(
+      mongodb_ss_wt_cache_bytes_currently_in_the_cache{
+        namespace="db-prod"
+      }
+    )
+
+# 13. WiredTiger dirty cache bytes
+- op: replace
+  path: /spec/groups/0/rules/13/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/13/expr
+  value: |
+    sum(
+      mongodb_ss_wt_cache_tracked_dirty_bytes_in_the_cache{
+        namespace="db-prod"
+      }
+    )
+
+# 14. WiredTiger maximum cache bytes
+- op: replace
+  path: /spec/groups/0/rules/14/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/14/expr
+  value: |
+    sum(
+      mongodb_ss_wt_cache_maximum_bytes_configured{
+        namespace="db-prod"
+      }
+    )
+
+# 15. WiredTiger cache usage percentage
+- op: replace
+  path: /spec/groups/0/rules/15/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/15/expr
+  value: |
+    100 *
+    (
+      sum(
+        mongodb_ss_wt_cache_bytes_currently_in_the_cache{
+          namespace="db-prod"
+        }
+      )
+      /
+      clamp_min(
+        sum(
+          mongodb_ss_wt_cache_maximum_bytes_configured{
+            namespace="db-prod"
+          }
+        ),
+        1
+      )
+    )
+
+# 16. WiredTiger dirty cache percentage
+- op: replace
+  path: /spec/groups/0/rules/16/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/16/expr
+  value: |
+    100 *
+    (
+      sum(
+        mongodb_ss_wt_cache_tracked_dirty_bytes_in_the_cache{
+          namespace="db-prod"
+        }
+      )
+      /
+      clamp_min(
+        sum(
+          mongodb_ss_wt_cache_maximum_bytes_configured{
+            namespace="db-prod"
+          }
+        ),
+        1
+      )
+    )
+
+# 17. Network receive bytes per second
+- op: replace
+  path: /spec/groups/0/rules/17/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/17/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_network_bytesIn{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 18. Network transmit bytes per second
+- op: replace
+  path: /spec/groups/0/rules/18/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/18/expr
+  value: |
+    sum(
+      rate(
+        mongodb_ss_network_bytesOut{
+          namespace="db-prod"
+        }[5m]
+      )
+    )
+
+# 19. Voting members
+- op: replace
+  path: /spec/groups/0/rules/19/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/19/expr
+  value: |
+    max(
+      mongodb_votingMembersCount{
+        namespace="db-prod"
+      }
+    )
+
+# 20. Writable voting members
+- op: replace
+  path: /spec/groups/0/rules/20/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/20/expr
+  value: |
+    max(
+      mongodb_writableVotingMembersCount{
+        namespace="db-prod"
+      }
+    )
+
+# 21. Write majority count
+- op: replace
+  path: /spec/groups/0/rules/21/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/21/expr
+  value: |
+    max(
+      mongodb_writeMajorityCount{
+        namespace="db-prod"
+      }
+    )

@@ -1,0 +1,15 @@
+resources:
+  # Shared Prometheus egress
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-alertmanager.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-coredns-metrics-egress.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-grafana.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-host.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-kube-dns.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-kube-state-metrics.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-kubeapi.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-node-exporter.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-operator.yaml
+
+  # Shared Prometheus ingress
+  - ../../../../base/25-monitoring/250-prometheus/ingress/allow-alb-to-prometheus.yaml
+  - ../../../../base/25-monitoring/250-prometheus/ingress/allow-grafana-to-prometheus.yaml

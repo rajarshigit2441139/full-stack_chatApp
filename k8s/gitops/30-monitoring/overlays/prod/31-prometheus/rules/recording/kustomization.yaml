@@ -1,0 +1,29 @@
+resources:
+  - ../../../../../base/31-prometheus/rules/recording/backend-recording-rules.yaml
+  - ../../../../../base/31-prometheus/rules/recording/frontend-recording-rules.yaml
+  - ../../../../../base/31-prometheus/rules/recording/mongodb-recording-rules.yaml
+
+patches:
+  - path: backend-recording-rules-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-backend-recording-rules
+      namespace: monitoring
+
+  - path: frontend-recording-rules-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-frontend-recording-rules
+      namespace: monitoring
+
+  - path: mongodb-recording-rules-patch.yaml
+    target:
+      group: monitoring.coreos.com
+      version: v1
+      kind: PrometheusRule
+      name: chatapp-mongodb-recording-rules
+      namespace: monitoring

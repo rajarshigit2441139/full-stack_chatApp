@@ -1,0 +1,20 @@
+- op: replace
+  path: /metadata/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: 'chatapp:frontend_up{environment="prod"} == 0'
+- op: replace
+  path: /spec/groups/0/rules/0/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: |
+    chatapp:frontend_nginx_connection_handling_percent{environment="prod"} < 95
+    and
+    chatapp:frontend_nginx_connections_accepted_per_second{environment="prod"} > 0
+- op: replace
+  path: /spec/groups/0/rules/1/labels/environment
+  value: prod

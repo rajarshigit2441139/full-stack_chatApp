@@ -1,0 +1,37 @@
+- op: replace
+  path: /metadata/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: 'chatapp:backend_up{environment="prod"} == 0'
+- op: replace
+  path: /spec/groups/0/rules/0/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: |
+    chatapp:backend_http_5xx_error_percent{environment="prod"} > 5
+    and
+    chatapp:backend_http_requests_per_second{environment="prod"} > 0.1
+- op: replace
+  path: /spec/groups/0/rules/1/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/2/expr
+  value: |
+    chatapp:backend_http_5xx_error_percent{environment="prod"} > 20
+    and
+    chatapp:backend_http_requests_per_second{environment="prod"} > 0.1
+- op: replace
+  path: /spec/groups/0/rules/2/labels/environment
+  value: prod
+
+- op: replace
+  path: /spec/groups/0/rules/3/expr
+  value: 'chatapp:backend_http_latency_p95_seconds{environment="prod"} > 1'
+- op: replace
+  path: /spec/groups/0/rules/3/labels/environment
+  value: prod

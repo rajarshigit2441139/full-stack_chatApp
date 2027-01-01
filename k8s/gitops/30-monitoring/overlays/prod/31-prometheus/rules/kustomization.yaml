@@ -1,0 +1,4 @@
+nameSuffix: -prod
+resources:
+  - ./recording
+  - ./alerts

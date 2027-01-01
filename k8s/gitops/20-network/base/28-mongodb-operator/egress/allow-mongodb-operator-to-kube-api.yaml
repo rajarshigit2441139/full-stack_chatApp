@@ -1,0 +1,17 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-mongodb-operator-to-kube-api
+  namespace: mongodb-operator
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:name: mongodb-kubernetes-operator
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

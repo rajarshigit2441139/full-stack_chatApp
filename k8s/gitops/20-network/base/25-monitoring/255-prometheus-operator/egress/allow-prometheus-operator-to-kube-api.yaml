@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-prometheus-operator-to-kube-api
+  namespace: monitoring
+
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app: kube-prometheus-stack-operator
+      k8s:release: monitoring
+
+  egress:
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

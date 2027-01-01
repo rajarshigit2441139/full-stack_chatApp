@@ -1,0 +1,69 @@
+resources:
+  - ../../../base/23-backend
+
+patches:
+  # egress patches
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-backend-to-kube-dns
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-backend-to-kube-dns-prod
+      - op: replace
+        path: /metadata/namespace
+        value: back-prod
+
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-backend-to-mongodb-egress
+      namespace: back
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-backend-to-mongodb-egress-prod
+      - op: replace
+        path: /metadata/namespace
+        value: back-prod
+      - op: replace
+        path: /spec/egress/0/toEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: db-prod
+
+  # Ingress patches
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-frontend-to-backend-ingress
+      namespace: back
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-frontend-to-backend-ingress-prod
+      - op: replace
+        path: /metadata/namespace
+        value: back-prod
+      - op: replace
+        path: /spec/ingress/0/fromEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: front-prod
+
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-prometheus-to-backend
+      namespace: back
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-prometheus-to-backend-prod
+      - op: replace
+        path: /metadata/namespace
+        value: back-prod
+      
+  
+

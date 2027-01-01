@@ -1,0 +1,9 @@
+resources:
+- ../../../../base/31-prometheus/rules/alerts/cluster-alerts.yaml
+- ../../../../base/31-prometheus/rules/alerts/node-alerts.yaml
+- ../../../../base/31-prometheus/rules/alerts/kubernetes-health-alerts.yaml
+
+- ../../../../base/31-prometheus/rules/recording/cluster-recording-rules.yaml
+- ../../../../base/31-prometheus/rules/recording/node-recording-rules.yaml
+- ../../../../base/31-prometheus/rules/recording/workload-recording-rules.yaml
+-  ../../../../base/31-prometheus/rules/recording/kubernetes-health-recording-rules.yaml

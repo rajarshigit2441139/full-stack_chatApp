@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-host-to-argo-rollouts
+  namespace: argo-rollouts
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app.kubernetes.io/name: argo-rollouts
+      k8s:app.kubernetes.io/component: rollouts-controller
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+            - port: "8090"
+              protocol: TCP

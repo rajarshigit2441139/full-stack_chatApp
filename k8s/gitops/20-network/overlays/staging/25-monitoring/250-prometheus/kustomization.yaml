@@ -1,0 +1,4 @@
+resources:
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-backend.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-frontend.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-mongodb-exporter-egress.yaml

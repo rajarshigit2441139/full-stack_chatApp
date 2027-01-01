@@ -1,0 +1,62 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+patches:
+  # Namespace patches
+  - target:
+      version: v1
+      kind: Namespace
+      name: back
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: back-prod
+
+  - target:
+      version: v1
+      kind: Namespace
+      name: front
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: front-prod
+
+  - target:
+      version: v1
+      kind: Namespace
+      name: db
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: db-prod
+
+  # ServiceAccount patches
+  - target:
+      version: v1
+      kind: ServiceAccount
+      name: back-sa
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: back-prod
+
+  - target:
+      version: v1
+      kind: ServiceAccount
+      name: front-sa
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: front-prod
+
+  - target:
+      version: v1
+      kind: ServiceAccount
+      name: mongodb-secret-sync
+    patch: |-
+      - op: replace
+        path: /metadata/namespace
+        value: db-prod

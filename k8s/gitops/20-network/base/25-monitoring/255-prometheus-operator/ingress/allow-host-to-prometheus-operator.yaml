@@ -1,0 +1,19 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-host-to-prometheus-operator
+  namespace: monitoring
+
+spec:
+  endpointSelector:
+    matchLabels:
+      k8s:app: kube-prometheus-stack-operator
+      k8s:release: monitoring
+
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: "10250"
+              protocol: TCP

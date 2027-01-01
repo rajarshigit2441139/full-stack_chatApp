@@ -1,0 +1,49 @@
+resources:
+  # - ../../../../base/25-monitoring/250-prometheus
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-backend.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-frontend.yaml
+  - ../../../../base/25-monitoring/250-prometheus/egress/allow-prometheus-to-mongodb-exporter-egress.yaml
+
+patches:
+# Egress patches
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-prometheus-to-backend
+      namespace: monitoring
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-prometheus-to-backend-prod
+      - op: replace
+        path: /spec/egress/0/toEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: back-prod
+
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-prometheus-to-frontend
+      namespace: monitoring
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-prometheus-to-frontend-prod
+      - op: replace
+        path: /spec/egress/0/toEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: front-prod
+
+  - target:
+      group: cilium.io
+      version: v2
+      kind: CiliumNetworkPolicy
+      name: allow-prometheus-to-mongodb-exporter-egress
+      namespace: monitoring
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allow-prometheus-to-mongodb-exporter-egress-prod
+      - op: replace
+        path: /spec/egress/0/toEndpoints/0/matchLabels/k8s:io.kubernetes.pod.namespace
+        value: db-prod

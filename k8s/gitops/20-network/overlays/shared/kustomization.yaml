@@ -1,0 +1,6 @@
+resources:
+  - 21-cluster
+  - 25-monitoring
+  - 26-argocd
+  - 27-argo-rollouts
+  - 28-mongodb-operator

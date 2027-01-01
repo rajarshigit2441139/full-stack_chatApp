@@ -1,0 +1,9 @@
+resources:
+- ../../../../base/31-prometheus/rules/alerts/workload-alerts.yaml
+- ../../../../base/31-prometheus/rules/alerts/backend-alerts.yaml
+- ../../../../base/31-prometheus/rules/alerts/frontend-alerts.yaml
+- ../../../../base/31-prometheus/rules/alerts/mongodb-alerts.yaml
+
+- ../../../../base/31-prometheus/rules/recording/backend-recording-rules.yaml
+- ../../../../base/31-prometheus/rules/recording/frontend-recording-rules.yaml
+- ../../../../base/31-prometheus/rules/recording/mongodb-recording-rules.yaml

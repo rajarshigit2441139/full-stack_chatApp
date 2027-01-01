@@ -1,0 +1,55 @@
+- op: replace
+  path: /spec/groups/0/rules/0/expr
+  value: |
+    chatapp:pod_cpu_request_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 90
+
+- op: replace
+  path: /spec/groups/0/rules/1/expr
+  value: |
+    chatapp:pod_cpu_limit_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 85
+
+- op: replace
+  path: /spec/groups/0/rules/2/expr
+  value: |
+    chatapp:pod_cpu_limit_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 95
+
+- op: replace
+  path: /spec/groups/0/rules/3/expr
+  value: |
+    chatapp:pod_memory_request_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 100
+
+- op: replace
+  path: /spec/groups/0/rules/4/expr
+  value: |
+    chatapp:pod_memory_limit_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 80
+
+- op: replace
+  path: /spec/groups/0/rules/5/expr
+  value: |
+    chatapp:pod_memory_limit_utilization_percent{
+      namespace=~"front-prod|back-prod"
+    } > 90
+
+- op: replace
+  path: /spec/groups/0/rules/6/expr
+  value: |
+    chatapp:pod_container_restarts_1h{
+      namespace=~"front-prod|back-prod|db-prod"
+    } > 3
+
+- op: replace
+  path: /spec/groups/0/rules/7/expr
+  value: |
+    chatapp:pod_container_restarts_1h{
+      namespace=~"front-prod|back-prod|db-prod"
+    } > 10

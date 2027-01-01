@@ -1,0 +1,10 @@
+resources:
+  - 21-cluster
+  - 22-frontend
+  - 23-backend
+  - 24-mongodb
+  - 25-monitoring
+  - 26-argocd
+  - 27-argo-rollouts
+  - 28-mongodb-operator
+  
